@@ -7,8 +7,7 @@ from urllib.parse import urlsplit
 DEFAULTS = dict(language="en", base_url="https://api.openai.com/v1", model="gpt-image-1",
                 quality="medium", size="1024x1536", access_mode="private", daily_cap=10,
                 retention_days=30, setup_done=False, admin_password="",
-                author_url="https://www.linkedin.com/in/sajadtabasi", repo_url="https://github.com/OWNER/galleryto")
-# TODO: set repo_url to the public GitHub repository before release.
+                author_url="https://www.linkedin.com/in/sajadtabasi", repo_url="https://github.com/gallerytoart-cyber/galleryto")
 
 def validate_url(value):
     u = urlsplit(value)

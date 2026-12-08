@@ -18,9 +18,9 @@ Portraits that still look like you — and it shows the measured likeness. Galle
 
 On a fresh Ubuntu/Debian VPS, point your domain's A record at the server and run the installer from a reviewed checkout:
 
-    git clone https://github.com/OWNER/galleryto.git && cd galleryto && bash install.sh
+    git clone https://github.com/gallerytoart-cyber/galleryto.git && cd galleryto && bash install.sh
 
-The repository URL is a placeholder; replace OWNER before sharing this command. The installer checks DNS, installs Docker from its official installation script if needed, preserves existing secrets, builds the services, and prints your HTTPS setup link. Review scripts before running them. It needs curl and sudo (or root). Allow inbound HTTP/HTTPS for Caddy's certificate issuance.
+The installer checks DNS, installs Docker from its official installation script if needed, preserves existing secrets, builds the services, and prints your HTTPS setup link. Review scripts before running them. It needs curl and sudo (or root). Allow inbound HTTP/HTTPS for Caddy's certificate issuance.
 
 Open the printed link: choose language → provider (test and list image models) → admin password → access mode. For a custom provider, explicitly confirm the destination host. Caddy alone publishes ports; the app is reachable only through its container network.
 
@@ -62,8 +62,8 @@ Non-secret settings live in data/config.json. Admin settings update them; GALLER
 | GALLERYTO_DAILY_CAP | 10 orders per device per UTC day |
 | GALLERYTO_RETENTION_DAYS | 30 days |
 | GALLERYTO_TRUSTED_PROXIES | Empty locally; exact Caddy peer in Compose |
-| GALLERYTO_AUTHOR_URL | Author link; TODO: set final URL |
-| GALLERYTO_REPO_URL | Repository placeholder; TODO: set final URL |
+| GALLERYTO_AUTHOR_URL | Author link (default: the maintainer's LinkedIn) |
+| GALLERYTO_REPO_URL | Repository link shown in the footer (default: https://github.com/gallerytoart-cyber/galleryto) |
 
 Keep the Compose subnet free on the host, or change both its addresses and trusted-proxy setting together. Run one application process/worker; do not enable multiple uvicorn workers.
 

@@ -17,9 +17,9 @@
 
 ## شروع سریع
 
-روی سرور تازه‌ی Ubuntu/Debian، رکورد A دامنه را به سرور اشاره دهید. پس از جایگزینی OWNER با نشانی نهایی مخزن:
+روی سرور تازه‌ی Ubuntu/Debian، رکورد A دامنه را به سرور اشاره دهید و اجرا کنید:
 
-    git clone https://github.com/OWNER/galleryto.git && cd galleryto && bash install.sh
+    git clone https://github.com/gallerytoart-cyber/galleryto.git && cd galleryto && bash install.sh
 
 نصب‌کننده به curl و sudo یا دسترسی ریشه نیاز دارد؛ DNS را بررسی می‌کند، در صورت نیاز Docker را با اسکریپت رسمی نصب می‌کند، کلیدهای موجود را حفظ می‌کند و لینک HTTPS راه‌اندازی را می‌دهد. پیش از اجرا اسکریپت را بررسی کنید. پورت‌های وب برای صدور گواهی Caddy باز باشند. روی سرورهای ایران ممکن است Docker Hub بسته باشد؛ از registry mirror استفاده کنید.
 
