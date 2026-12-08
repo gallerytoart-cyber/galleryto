@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+    environment:
+      GALLERYTO_SECRET_KEY: ${GALLERYTO_SECRET_KEY:?Run install.sh or supply a Fernet key}
+      GALLERYTO_SETUP_TOKEN: ${GALLERYTO_SETUP_TOKEN:?Supply a setup token}
+      GALLERYTO_API_KEY: ${GALLERYTO_API_KEY:-}
+      GALLERYTO_TRUSTED_PROXIES: 172.30.88.2
+      GALLERYTO_ENGINE: ${GALLERYTO_ENGINE:-openai}
+    volumes:
+      - galleryto_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    networks:
+      internal:
+        ipv4_address: 172.30.88.3
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    networks:
+      internal:
+        ipv4_address: 172.30.88.2
+volumes:
+  galleryto_data:
+  caddy_data:
+  caddy_config:
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.30.88.0/24

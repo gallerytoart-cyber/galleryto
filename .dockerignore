@@ -1,0 +1,13 @@
+.git
+.venv
+data
+models
+.env
+.env.*
+secret.key
+PROGRESS.md
+__pycache__
+.pytest_cache
+tests
+*.log
+*.bak*

@@ -1,0 +1,245 @@
+<!doctype html>
+
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E9E1D6">
+  <meta name="color-scheme" content="light dark">
+  
+  <title data-i18n="brand"></title>
+  
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/common.js" defer></script><script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="edge-glow" aria-hidden="true"></div>
+<main>
+  <header class="top">
+    <a class="brand" href="/"><img class="logo-day" src="/static/logo-wordmark.svg" alt="" width="114" height="38" data-i18n-alt="brand"><img class="logo-night" src="/static/logo-wordmark-dark.svg" alt="" width="114" height="38" data-i18n-alt="brand"></a>
+    
+    <a id="my-orders-link" class="pill-link" href="#orders" data-i18n="orders">سفارش‌های من</a>
+    <button id="theme" class="theme-toggle" type="button" aria-label="" data-i18n-label="night"><svg class="icon moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="icon sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+  <a id="admin-link" class="pill-link" href="/admin" data-i18n="admin" hidden></a><button id="language" class="pill-link" type="button" data-i18n="language"></button></header><p id="message" class="error" role="alert"></p><form id="login-form" class="panel" hidden><p data-i18n="login_required"></p><label><span data-i18n="password"></span><input id="login-password" type="password" autocomplete="current-password" required></label><button class="primary" data-i18n="login"></button></form>
+
+  
+  <section id="home" class="home" hidden aria-labelledby="feed-title">
+    
+    
+    <h2 class="feed-title" id="feed-title"><span class="" data-i18n="explore"></span><small class="" data-i18n="feed_hint"></small></h2>
+    
+    
+    
+    
+    <nav class="svc-dock" aria-label="" data-i18n-label="galleryto_services">
+      <a class="dock-btn main" href="#style">
+        <svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+        <span data-i18n="my_face_my_chosen">با چهره و استایل سفارشی خودم</span>
+      </a>
+      <a class="dock-btn" href="#restore">
+        <svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 8v4l3 2"></path></svg>
+        <span data-i18n="restore">ترمیم عکس قدیمی</span>
+      </a>
+    </nav>
+  <section id="hero"><h1 data-i18n="tagline"></h1><p class="lead" data-i18n="pitch"></p><div class="choices"><a class="choice" href="#style"><span class="choice-art" aria-hidden="true" data-i18n="text">✧</span><span class="choice-copy"><strong data-i18n="style"></strong><small data-i18n="style_hint"></small></span></a><a class="choice" href="#restore"><span class="choice-art" aria-hidden="true" data-i18n="text_2">↺</span><span class="choice-copy"><strong data-i18n="restore"></strong><small data-i18n="restore_hint"></small></span></a></div><a id="first-styles" class="explore-admin" href="/admin" data-i18n="first_styles" hidden></a></section><div id="explore-chips" class="xchips" role="group" data-i18n-label="tags"></div><div id="explore-grid" class="explore-grid"></div></section>
+
+  <dialog id="explore-item" class="sheet" aria-label="" data-i18n-label="explore_photo">
+    <figure class="ei-figure"><img id="ei-img" alt="" data-i18n-alt="explore_photo"></figure>
+    
+    <div class="ei-bar">
+      <button id="ei-like" class="like" type="button" aria-pressed="false"></button>
+      <button id="ei-use" class="primary" type="button" data-i18n="use_this_style">استفاده از این استایل</button>
+    </div>
+    <p id="ei-msg" class="fine center" role="status"></p>
+    
+    <form method="dialog"><button class="ghost wide" type="submit" data-i18n="close">بستن</button></form>
+  </dialog>
+
+  
+  
+
+  
+  <form id="restore-form" class="flow" novalidate hidden>
+    <section class="step" data-flow="restore" aria-labelledby="r-title">
+      <button class="back" type="button" data-home><svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span data-i18n="back_2">برگشت</span></button>
+      <h2 id="r-title" data-i18n="bring_an_old_photo">عکس قدیمی رو زنده کن</h2>
+      <p class="hint"><span data-i18n="get_the_same_photo">همون عکس رو</span><strong class="must" data-i18n="clean_and_in_colour">تمیز و رنگی</strong><span data-i18n="with_the_faces_pose">تحویل می‌گیرید؛ چهره‌ها، ژست و قاب دست نمی‌خوره.</span></p>
+      <label id="old-pick" class="drop" for="old-input">
+        <img id="old-preview" alt="" hidden data-i18n-alt="selected_old_photo">
+        <span id="old-empty" class="drop-empty">
+          <svg class="icon icon-lg" viewbox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+          <strong data-i18n="old_photo_2">+ عکس قدیمی</strong>
+          <small data-i18n="a_scan_or_a">اسکن، یا عکسی که با گوشی از روی آلبوم گرفتید</small>
+          <small class="takes" data-i18n="photograph_it_straight_on">صاف و از روبه‌رو بگیرید، بدون انعکاس نور</small>
+        </span>
+        <span id="old-change" class="drop-change" hidden data-i18n="change">عوض کردن</span>
+      </label>
+      <input id="old-input" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      
+      <p id="old-error" class="error" role="alert"></p>
+      <label class="consent"><input id="old-consent" type="checkbox"><span data-i18n="consent"></span></label>
+      <div class="dock"><button id="restore-submit" class="primary" type="submit" data-i18n="restore_it">زنده‌ش کن</button></div>
+      
+    </section>
+  </form>
+
+  
+  <form id="order-form" novalidate hidden>
+    <div class="meter"><div class="steps" aria-hidden="true"><span data-bar="1"></span><span data-bar="2"></span><span data-bar="3"></span></div><span id="step-count" class="step-count"></span></div>
+
+    
+    <section class="step" data-step="1" aria-labelledby="s1-title">
+      <button class="back" type="button" data-home><svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span data-i18n="back_2">برگشت</span></button>
+      <h2 id="s1-title" data-i18n="a_photo_with_a">عکسی که حال‌وهواش رو دوست دارید</h2>
+      <p class="lead" data-i18n="that_look_with_your">همون عکس رو با چهره‌ی خودتون تحویل می‌گیرید.</p>
+
+      <div class="how" aria-label="" data-i18n-label="how_it_works_style">
+        <figure class="how-card"><svg viewbox="0 0 60 80" aria-hidden="true"><rect class="sky" width="60" height="80"></rect><circle class="sun" cx="44" cy="18" r="7"></circle><path class="body-s" d="M12 80c2-16 9-24 18-24s16 8 18 24z"></path><ellipse class="head-s" cx="30" cy="40" rx="9" ry="11"></ellipse></svg><figcaption data-i18n="style_photo_2">عکس استایل</figcaption></figure>
+        <svg class="icon how-op" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg>
+        <figure class="how-card"><svg viewbox="0 0 60 80" aria-hidden="true"><rect class="plain" width="60" height="80"></rect><path class="body-f" d="M12 80c2-16 9-24 18-24s16 8 18 24z"></path><ellipse class="head-f" cx="30" cy="40" rx="9" ry="11"></ellipse></svg><figcaption data-i18n="your_photo">عکس شما</figcaption></figure>
+        <svg class="icon how-op" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"></path></svg>
+        <figure class="how-card print"><svg viewbox="0 0 60 80" aria-hidden="true"><rect class="sky" width="60" height="80"></rect><circle class="sun" cx="44" cy="18" r="7"></circle><path class="body-s" d="M12 80c2-16 9-24 18-24s16 8 18 24z"></path><ellipse class="head-f" cx="30" cy="40" rx="9" ry="11"></ellipse></svg><figcaption data-i18n="your_frame">قاب شما</figcaption></figure>
+      </div>
+
+      <label id="style-pick" class="drop" for="style-input">
+        <img id="style-preview" alt="" hidden data-i18n-alt="selected_style_photo">
+        <span id="style-empty" class="drop-empty">
+          <svg class="icon icon-lg" viewbox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 9"></path></svg>
+          <strong data-i18n="style_photo_3">+ عکس استایل</strong>
+          <small data-i18n="from_your_phone_or">از پینترست، اینستاگرام یا گالری گوشی؛ اسکرین‌شات هم قبوله</small>
+          <small class="takes" data-i18n="this_photo_sets_the">نور، لباس، ژست و پس‌زمینه از این عکس میاد</small>
+        </span>
+        <span id="style-change" class="drop-change" hidden data-i18n="change">عوض کردن</span>
+      </label>
+      <input id="style-input" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      
+      <button class="explore-inline" type="button" data-home data-i18n="or_choose_a_photo">یا یکی از عکس‌های اکسپلور رو انتخاب کنید</button>
+      <p id="style-error" class="error" role="alert"></p>
+      <div class="dock"><button class="primary" type="button" data-next="2" data-i18n="next">ادامه</button></div>
+    </section>
+
+    
+    <section class="step" data-step="2" aria-labelledby="s2-title" hidden>
+      <button class="back" type="button" data-back><svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span data-i18n="back_2">برگشت</span></button>
+      <h2 id="s2-title" data-i18n="now_a_few_photos">حالا چند عکس از خودتون</h2>
+      <p class="hint"><strong class="must" data-i18n="2_4_photos_at">۲ تا ۴ عکس؛ حداقل یکی روبه‌رو و واضح</strong><span data-i18n="in_daylight_at_arm">، مثل عکس پرسنلی، در نور روز و از فاصله‌ی یه دست. بقیه هر عکسی از همون آدم.</span></p>
+
+      <div id="photos" class="photos">
+        <label id="pick" class="drop drop-short" for="file-input">
+          <span class="drop-empty">
+            <svg class="icon icon-lg" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+            <strong data-i18n="your_photos">+ عکس‌های خودتون</strong>
+            <small data-i18n="jpg_png_or_heic">JPG، PNG یا HEIC تا ۱۵ مگابایت</small>
+          </span>
+        </label>
+        <input id="file-input" class="sr-only" type="file" accept="image/*,.heic,.heif" multiple>
+        
+        <ul id="thumbnails" class="thumbs" aria-label="" data-i18n-label="selected_photos"></ul>
+        <p id="photo-error" class="error" role="alert"></p>
+      </div>
+
+      <div class="dodont" aria-label="" data-i18n-label="photo_guide">
+        <figure class="ok"><svg class="icon mark" viewbox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg><svg viewbox="0 0 48 56" aria-hidden="true"><ellipse cx="24" cy="24" rx="12" ry="15"></ellipse><circle cx="19" cy="22" r="1.6"></circle><circle cx="29" cy="22" r="1.6"></circle><path d="M20 31q4 3 8 0"></path></svg><figcaption data-i18n="clear_front_facing_required">روبه‌رو، صورت واضح (لازم)</figcaption></figure>
+        <figure class="no"><svg class="icon mark" viewbox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><svg viewbox="0 0 48 56" aria-hidden="true"><path d="M30 9c-9 0-15 7-15 15s5 15 13 15c2 0 3-2 3-4l-3-5 4-1-2-4 3-2c0-8-1-14-3-14z"></path><circle cx="25" cy="21" r="1.6"></circle></svg><figcaption data-i18n="side_profiles_reduce_likeness">نیم‌رخ: شباهت کم می‌شه</figcaption></figure>
+        <figure class="no"><svg class="icon mark" viewbox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg><svg viewbox="0 0 48 56" aria-hidden="true"><ellipse cx="24" cy="24" rx="12" ry="15"></ellipse><path d="M10 19h28v7H10z"></path></svg><figcaption data-i18n="avoid_sunglasses_and_filters">عینک آفتابی یا فیلتر</figcaption></figure>
+      </div>
+      <div class="dock"><button class="primary" type="button" data-next="3" data-i18n="next">ادامه</button></div>
+    </section>
+
+    
+    <section class="step" data-step="3" aria-labelledby="s3-title" hidden>
+      <button class="back" type="button" data-back><svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span data-i18n="back_2">برگشت</span></button>
+      <h2 id="s3-title" data-i18n="one_last_step">آخرین قدم</h2>
+
+      <div class="recap" aria-hidden="true">
+        <img id="recap-style" alt="">
+        <svg class="icon recap-plus" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg>
+        <span id="recap-faces" class="recap-faces"></span>
+      </div>
+
+      <fieldset class="seg">
+        <legend data-i18n="clothes">لباس</legend>
+        <label><input type="radio" name="clothes" value="style" checked><span data-i18n="from_the_style_photo">مثل عکس استایل</span></label>
+        <label><input type="radio" name="clothes" value="mine"><span data-i18n="keep_my_own_clothes">لباس خودم بمونه</span></label>
+      </fieldset>
+
+      <fieldset class="seg">
+        <legend data-i18n="pose_2">ژست</legend>
+        <label><input type="radio" name="pose" value="style" checked><span><span data-i18n="from_the_style_photo">مثل عکس استایل</span><small data-i18n="face_towards_the_camera">صورت رو به دوربین</small></span></label>
+        <label><input type="radio" name="pose" value="front"><span><span data-i18n="straight_towards_the_camera">روبه‌رو و صاف</span><small data-i18n="best_likeness">بیشترین شباهت</small></span></label>
+      </fieldset>
+
+      <details class="field more">
+        <summary><svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg><span data-i18n="anything_we_should_know">چیزی که باید بدونیم</span><span class="optional" data-i18n="optional">(اختیاری)</span></summary>
+        <label for="description" class="sr-only" data-i18n="your_note">توضیح برای ما</label>
+        <textarea id="description" maxlength="200" rows="2" placeholder="" data-i18n-placeholder="for_example_keep_my"></textarea>
+        <div id="counter" class="counter"></div>
+      </details>
+
+      <label class="consent"><input id="consent" type="checkbox"><span data-i18n="consent"></span></label>
+
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="dock"><button id="submit" class="primary" type="submit" data-i18n="create_it">بسازش</button></div>
+      
+      <p id="mock-note" class="fine" hidden data-i18n="mock"></p>
+    </section>
+  </form>
+
+  
+  <section id="status-view" class="status" hidden tabindex="-1" aria-labelledby="status-title">
+    <div id="stage" class="stage">
+      <div class="frame-wrap">
+        <figure id="result-card" class="card-img print">
+          <span class="develop" aria-hidden="true"></span>
+          <img id="result-img" alt="" hidden data-i18n-alt="your_frame">
+          <em id="result-tag" data-i18n="you">شما</em>
+        </figure>
+        <figure id="style-card" class="card-img pip" hidden><img id="status-style" alt="" data-i18n-alt="your_style_photo"><em id="pip-tag" data-i18n="style_2">استایل</em></figure>
+      </div>
+    </div>
+
+    <div class="status-text" aria-live="polite" aria-atomic="true">
+      <h2 id="status-title" data-i18n="checking_your_order">در حال بررسی سفارش…</h2>
+      <p id="status-note" class="note"></p>
+    </div>
+
+    <ol id="progress" class="progress">
+      <li data-p="sent"><span data-i18n="sending">ارسال عکس‌ها</span><b data-pct></b></li>
+      <li data-p="queued"><span data-i18n="in_the_queue">توی نوبت</span><b data-pct></b></li>
+      <li data-p="processing"><span id="make-label" data-i18n="make_frame">ساختن قاب</span><b data-pct></b></li>
+      <li data-p="done"><span data-i18n="check_likeness">سنجش شباهت</span><b data-pct></b></li>
+    </ol>
+    <p id="wait-note" class="fine center" data-i18n="wait_hint"></p>
+
+    <div id="match" class="match" hidden>
+      <div id="ring" class="ring"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" pathLength="100"></circle><circle id="ring-progress" cx="20" cy="20" r="16" pathLength="100" stroke-dasharray="0 100"></circle></svg><b id="match-num"></b></div>
+      <p><strong id="match-title" data-i18n="it_looks_like_you">شبیه خودتونه</strong><span id="match-note" data-i18n="score_hint">با سنجش چهره، کنار عکس‌های واقعی خودتون اندازه گرفته شد.</span></p>
+    </div>
+
+    <div id="actions" class="actions" hidden>
+      
+      <div class="two">
+        <a id="download" class="primary" download="galleryto.jpg" data-i18n="download"></a>
+        <button id="again" class="ghost" type="button" data-i18n="style_again">یه استایل دیگه</button>
+      </div>
+    </div>
+
+    <button id="retry" class="ghost wide" type="button" hidden data-i18n="try_again">دوباره امتحان کنید</button>
+  </section>
+
+  
+
+  
+  <section id="orders-view" class="orders-view" hidden tabindex="-1" aria-labelledby="orders-title">
+    <h2 id="orders-title" data-i18n="orders">سفارش‌های من</h2>
+    <p id="orders-empty" class="fine" hidden data-i18n="you_haven_t_placed">هنوز سفارشی ثبت نکردید.</p>
+    <ul id="orders-list" class="orders-list"></ul>
+    <button id="orders-new" class="primary" type="button" data-i18n="new_order">سفارش تازه</button>
+    
+  </section>
+<footer><a id="author" href="#" data-i18n="built_by"></a> · <a id="repo" href="#" data-i18n="github"></a></footer></main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+data/
+models/
+.env
+.env.*
+!.env.example
+secret.key
+PROGRESS.md
+__pycache__/
+.pytest_cache/
+.pytest-tmp*/
+.venv/
+*.log
+*.bak*
+Caddyfile
+.testdeps/
+.audit-results.json
