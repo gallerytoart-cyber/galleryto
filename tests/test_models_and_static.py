@@ -41,8 +41,8 @@ def test_every_html_translation_key_exists_in_both_languages():
 def test_private_progress_and_assets():
     ignore=(ROOT/".gitignore").read_text()
     assert "PROGRESS.md" in ignore.splitlines()
-    for artifact in ("docs/poster.gif","docs/social.png"):
-        assert not (ROOT/artifact).exists()
+    # The README poster (shown with the person's consent) lives only in docs/; the app itself ships no photos.
+    assert not [f for f in (ROOT/"static").rglob("*") if f.suffix.lower() in (".jpg",".jpeg",".png",".webp",".gif")]
     assert (ROOT/"static/fonts/OFL.txt").is_file()
     assert (ROOT/"docs/licenses/YuNet-LICENSE").is_file()
     assert (ROOT/"docs/licenses/SFace-LICENSE").is_file()

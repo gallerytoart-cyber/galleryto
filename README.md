@@ -3,7 +3,9 @@
 
 Portraits that still look like you — and it shows the measured likeness. Galleryto is a self-hosted photo studio: restore and colour an old photo, or bring a style photo and make a new portrait with your own face. Your server, your provider, your photos.
 
-<!-- docs/poster.gif and docs/social.png will be added later. No sample photos ship in this repository. -->
+![A style photo and two selfies become a new portrait; the ring counts the measured likeness](docs/poster.gif)
+
+<sub>Poster: a real order, shown with the person's permission. No sample photos ship with the app.</sub>
 
 - Restore the same photo, preserving its people, clothes, expressions and composition.
 - Style from an upload or your own curated Explore collection; choose clothes and a front-facing pose.
@@ -97,6 +99,9 @@ You pay your provider per image; see their pricing. An automatic correction can 
     pip-audit -r requirements.txt
 
 Tests use MockEngine and HTTP mock transports, never real provider requests. Face-model loading tests skip unless reviewed models are available through GALLERYTO_MODELS. Production Docker, HTTPS, real provider compatibility, mobile accessibility and calibrated identity accuracy require deployment/manual validation. The supplied installer is not executed by the test suite.
+
+## Need it installed or customised?
+Want Galleryto running on your own domain, hosted for you, or rebuilt with your studio's brand and styles? I build and run it for photographers, studios and agencies. [Message me on LinkedIn](https://www.linkedin.com/in/sajadtabasi) — Sajad Tabasi.
 
 ## License and credits
 MIT, Copyright (c) 2026 Sajad Tabasi. Anyone is welcome to grow it and use it commercially.
