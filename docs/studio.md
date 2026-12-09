@@ -1,10 +1,9 @@
 # Galleryto studio pilot
 
 The landing page keeps the intro alongside Explore. Twelve included style
-recipes use original abstract covers, not customer images or promised output
-examples. Existing admin-curated reference photos remain available. Use only
-images cleared for public use; replace the abstract covers with labeled real
-results only after obtaining consent.
+recipes show AI-generated style previews using the same fictional portrait.
+Admin-curated reference photos remain available. Use consented images for
+any real customer results.
 
 The result actions compare style inspiration versus output, or before versus
 after in restoration. Full-size opens the original result file. Adjust/remake

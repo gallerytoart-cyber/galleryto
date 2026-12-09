@@ -41,8 +41,13 @@ def test_every_html_translation_key_exists_in_both_languages():
 def test_private_progress_and_assets():
     ignore=(ROOT/".gitignore").read_text()
     assert "PROGRESS.md" in ignore.splitlines()
-    # The README poster (shown with the person's consent) lives only in docs/; the app itself ships no photos.
-    assert not [f for f in (ROOT/"static").rglob("*") if f.suffix.lower() in (".jpg",".jpeg",".png",".webp",".gif")]
+    # Only the generated preset previews ship as raster assets in the app.
+    static = ROOT / "static"
+    presets = json.loads((static / "presets.json").read_text(encoding="utf8"))
+    covers = {static / "preset-covers" / (preset["id"] + ".webp") for preset in presets}
+    raster_assets = {path for path in static.rglob("*")
+                     if path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif")}
+    assert raster_assets == covers
     assert (ROOT/"static/fonts/OFL.txt").is_file()
     assert (ROOT/"docs/licenses/YuNet-LICENSE").is_file()
     assert (ROOT/"docs/licenses/SFace-LICENSE").is_file()

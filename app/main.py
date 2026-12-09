@@ -298,7 +298,7 @@ def create_app(data_dir=None, engine=None, start_worker=True):
         options=json.loads(row["options"])
         return dict(id=str(oid),status=row["status"],error=row["error"],meta=meta,
                     service=options.get("service","style"),recipe_kind=options.get("recipe_kind","photo"),
-                    source_url=(f"/static/preset-covers/{options['preset_id']}.svg" if options.get("preset_id") in PRESETS
+                    source_url=(f"/static/preset-covers/{options['preset_id']}.webp" if options.get("preset_id") in PRESETS
                                 else f"/api/orders/{oid}/source"),
                     result_url=f"/api/orders/{oid}/result" if row["status"]=="done" else None)
 
