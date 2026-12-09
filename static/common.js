@@ -4,7 +4,7 @@ window.G={
  $(id){return document.getElementById(id);},
  t(key,params={}){let s=this.dict[key]||this.dict.network_error||key;for(const [k,v]of Object.entries(params))s=s.replaceAll("{"+k+"}",v);return s;},
  num(n){return new Intl.NumberFormat(this.lang==="fa"?"fa-IR":"en-US",{maximumFractionDigits:1}).format(n);},
- async request(url,options={}){let response;try{response=await fetch(url,{credentials:"same-origin",...options});}catch{throw new Error(this.t("network_error"));}let body={};try{body=await response.json();}catch{}if(!response.ok)throw new Error(this.t(body.code==="daily_cap"?"daily_cap_error":body.code||"network_error",body.params));return body;},
+ async request(url,options={}){let response;try{response=await fetch(url,{credentials:"same-origin",...options});}catch{throw new Error(this.t("network_error"));}let body={};try{body=await response.json();}catch{}if(!response.ok){const error=new Error(this.t(body.code==="daily_cap"?"daily_cap_error":body.code||"network_error",body.params));error.code=body.code;throw error;}return body;},
  post(url,body){return this.request(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});},
  error(e){const n=this.$("message");if(n)n.textContent=e instanceof TypeError?this.t("invalid_request"):e.message||this.t("network_error");},
  clear(){const n=this.$("message");if(n)n.textContent="";},
