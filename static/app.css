@@ -832,3 +832,44 @@ html[dir=ltr] .back .icon{transform:scaleX(-1)}
 @media(min-width:700px){.stepper li{flex:1 1 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Studio: image-led card design with readable, persistent controls. */
+.home { display: block; overflow-y: auto; }
+#hero { margin-block: 12px 20px; }
+body:not(.is-generating) .aurora { opacity: .18; }
+.explore-grid { padding-block-end: 16px; }
+.explore-card .card-ov { position: relative; inset: auto; opacity: 1; pointer-events: auto; display: grid; gap: 5px; padding: 8px; background: var(--surf); }
+.explore-card .card-ov .xuse { white-space: normal; width: 100%; min-height: 44px; }
+.card-title { color: var(--ink); font-size: .9rem; line-height: 1.35; }
+.result-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-block-end: 10px; }
+.result-tools .ghost { white-space: normal; }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.comparison figure { margin: 0; }
+.comparison img { width: 100%; height: min(54vh, 440px); object-fit: contain; }
+.comparison figcaption { color: var(--muted); text-align: center; }
+@media (max-width: 360px) {
+  .explore-card .card-ov .xuse { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-generating) .aurora { display: none; }
+}
+
+/* Pomegranate Atelier / Darkroom */
+html:not([data-theme="dark"]) {
+  --bg: #f4ebdc; --surf: #fff7e9; --surf-2: #eadac5; --line: #d0b9a5;
+  --ink: #311a21; --muted: #654a49; --anar: #8e2445; --anar-hi: #8e2445;
+}
+html[data-theme="dark"] {
+  --bg: #140f0d; --surf: #251a15; --surf-2: #33241c; --line: #554034;
+  --ink: #fff0dd; --muted: #d1b49c; --saffron: #efb76d;
+}
+.home { overflow: visible; }
+.home .explore-grid { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+#hero { border-top: 1px solid var(--line); }
+#hero .choices { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-block: 16px; }
+#hero .choice { min-height: 100px; padding: 12px; }
+#hero .choice-art { font-size: 1.4rem; width: auto; }
+#hero .choice-copy strong { font-size: .94rem; }
+#hero .choice-copy small { font-size: .76rem; }
+.explore-card .card-ov .xuse { background: var(--anar); color: white; border-color: transparent; }
+@media(max-width: 360px){#hero .choices{grid-template-columns:1fr;}}

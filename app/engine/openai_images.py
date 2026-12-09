@@ -11,6 +11,9 @@ from ..config import validate_url
 from ..face.score import Scorer, PASS_RATIO
 from ..photo_check import clean_image
 
+class ProviderBudgetExceeded(ValueError):
+    pass
+
 def connection_test(config, store):
     key = store.get_key()
     if not key:
@@ -28,8 +31,9 @@ def connection_test(config, store):
         raise ValueError("provider_error") from None
 
 class OpenAIImagesEngine(Engine):
-    def __init__(self, config, store):
+    def __init__(self, config, store, reserve_request=None):
         self.config, self.store = config, store
+        self.reserve_request = reserve_request
 
     def edit(self, images, prompt, output, settings):
         key = self.store.get_key()
@@ -44,6 +48,8 @@ class OpenAIImagesEngine(Engine):
         with httpx.Client(timeout=600, follow_redirects=False, trust_env=False) as client:
             for _ in range(5):
                 files = [("image[]", (p.name, p.read_bytes(), "image/jpeg")) for p in images[:16]]
+                if self.reserve_request and not self.reserve_request():
+                    raise ProviderBudgetExceeded()
                 try:
                     response = client.post(base + "/images/edits", headers={"Authorization": "Bearer " + key},
                                            data=data, files=files)
@@ -85,7 +91,7 @@ class OpenAIImagesEngine(Engine):
             path = faces / (str(i)+".jpg")
             cv2.imwrite(str(path), aligned)
             images.append(path)
-        if options["service"] == "style":
+        if options["service"] == "style" and not options.get("preset_id"):
             images.append(directory / "style.jpg")
         result = directory / "result.jpg"
         attempts = [self.edit(images, build_prompt(options), result, settings)]

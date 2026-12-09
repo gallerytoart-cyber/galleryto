@@ -12,6 +12,7 @@ class QueueDB:
               (id TEXT PRIMARY KEY, owner TEXT, created REAL, status TEXT, options TEXT, error TEXT, meta TEXT);
               CREATE TABLE IF NOT EXISTS explore
               (id TEXT PRIMARY KEY, recipe TEXT, recipe_kind TEXT, tags TEXT, visible INTEGER, created REAL);
+              CREATE TABLE IF NOT EXISTS provider_requests (day TEXT PRIMARY KEY, used INTEGER NOT NULL);
               CREATE TABLE IF NOT EXISTS likes (item TEXT, owner TEXT, PRIMARY KEY(item,owner));""")
     @contextmanager
     def connect(self):
@@ -26,6 +27,15 @@ class QueueDB:
         with self.connect() as db:
             db.execute("INSERT INTO orders VALUES (?,?,?,?,?,?,?)",
                        (oid,owner,time.time(),"queued",json.dumps(options),None,None))
+    def reserve_provider_request(self, cap):
+        """One durable, installation-wide slot per dispatched image POST."""
+        day = time.strftime("%Y-%m-%d", time.gmtime())
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("INSERT OR IGNORE INTO provider_requests VALUES (?, 0)", (day,))
+            return db.execute("UPDATE provider_requests SET used=used+1 WHERE day=? AND used<?",
+                              (day, cap)).rowcount == 1
+
     def get(self, oid):
         with self.connect() as db:
             row=db.execute("SELECT * FROM orders WHERE id=?", (oid,)).fetchone()

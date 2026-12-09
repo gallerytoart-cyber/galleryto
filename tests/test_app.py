@@ -254,3 +254,29 @@ def test_rate_limit_per_client_behind_trusted_proxy(app):
 def test_non_ascii_setup_token_is_refused_not_crash(app):
     with TestClient(app,client=("198.51.100.2",123),base_url="https://testserver") as client:
         assert client.get("/setup",params={"token":"توکن"}).status_code==403
+
+def test_studio_preset_demo_from_landing_to_owned_result(app):
+    ready(app)
+    with TestClient(app,client=("127.0.0.1",123)) as client:
+        assert 'compare-dialog' in client.get("/").text
+        catalog=client.get("/static/presets.json").json()
+        assert len({p["id"] for p in catalog}) == 12
+        assert client.post("/api/session",json={},headers=ORIGIN).status_code==200
+        item=catalog[0]["id"]
+        response=client.post("/api/orders", data={"service":"style","consent":"true","preset_id":item},
+                             files=[("photos",(name,image_bytes(),"image/jpeg")) for name in ("a.jpg","b.jpg")],
+                             headers=ORIGIN)
+        assert response.status_code==201
+        row=wait(client,response.json()["id"])
+        assert row["status"]=="done"
+        assert client.get(row["source_url"]).status_code==200
+        assert client.get(row["result_url"]).headers["content-type"]=="image/jpeg"
+        assert row["meta"]["verdict"]=="unmeasured"
+
+def test_provider_budget_is_atomic_shared_and_persistent(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from app.queue_db import QueueDB
+    db=QueueDB(tmp_path/"studio.sqlite")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert sum(pool.map(lambda _: db.reserve_provider_request(7),range(16))) == 7
+    assert QueueDB(db.path).reserve_provider_request(7) is False

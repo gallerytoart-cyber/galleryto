@@ -18,12 +18,13 @@ from .secrets_store import SecretsStore
 from .queue_db import QueueDB
 from .photo_check import read_upload, save_upload, MAX_FILES
 from .engine.mock import MockEngine
-from .engine.openai_images import OpenAIImagesEngine, connection_test
+from .engine.openai_images import OpenAIImagesEngine, ProviderBudgetExceeded, connection_test
 from .face.score import Scorer
 from .retention import cleanup
 from . import setup_wizard
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
+PRESETS = {item["id"]: item for item in json.loads((STATIC / "presets.json").read_text(encoding="utf8"))}
 CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 
@@ -60,7 +61,8 @@ def create_app(data_dir=None, engine=None, start_worker=True):
     queue=QueueDB(config.data / "queue.sqlite")
     (config.data / "orders").mkdir(exist_ok=True)
     (config.data / "explore").mkdir(exist_ok=True)
-    selected=engine or (MockEngine() if config.engine == "mock" else OpenAIImagesEngine(config,store))
+    selected=engine or (MockEngine() if config.engine == "mock" else OpenAIImagesEngine(config, store, lambda: queue.reserve_provider_request(
+        int(config.values["provider_daily_request_cap"]))))
 
     async def worker():
         last_cleanup=0
@@ -77,6 +79,8 @@ def create_app(data_dir=None, engine=None, start_worker=True):
                 meta=await asyncio.to_thread(selected.run,directory,json.loads(order["options"]))
                 (directory / "log.json").write_text(json.dumps(meta,indent=2),encoding="utf8")
                 queue.finish(order["id"],meta=meta)
+            except ProviderBudgetExceeded:
+                queue.finish(order["id"],error="provider_budget")
             except asyncio.CancelledError:
                 raise
             except Exception:
@@ -236,6 +240,8 @@ def create_app(data_dir=None, engine=None, start_worker=True):
                         fail("not_found",404)
                     options.update(recipe=item["recipe"],recipe_kind=item["recipe_kind"])
                     style_bytes=(config.data / "explore" / (item_id+".jpg")).read_bytes()
+                elif preset:=PRESETS.get(str(form.get("preset_id", ""))):
+                    options.update(preset_id=preset["id"], recipe=preset["recipe"], recipe_kind="photo")
                 elif style and hasattr(style,"read"):
                     style_bytes=await read_upload(style)
                 else:
@@ -292,7 +298,8 @@ def create_app(data_dir=None, engine=None, start_worker=True):
         options=json.loads(row["options"])
         return dict(id=str(oid),status=row["status"],error=row["error"],meta=meta,
                     service=options.get("service","style"),recipe_kind=options.get("recipe_kind","photo"),
-                    source_url=f"/api/orders/{oid}/source",
+                    source_url=(f"/static/preset-covers/{options['preset_id']}.webp" if options.get("preset_id") in PRESETS
+                                else f"/api/orders/{oid}/source"),
                     result_url=f"/api/orders/{oid}/result" if row["status"]=="done" else None)
 
     @app.get("/api/orders/{oid}/source")
