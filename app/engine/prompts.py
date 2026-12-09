@@ -23,6 +23,12 @@ def build_prompt(options):
             "NOT pose: head straight, level and facing camera, shoulders square, eyes toward lens, ")
     text = PHOTO_PROMPT.format(refs="the first identity reference images", wardrobe=wardrobe, pose=pose,
                                note=options.get("description", ""))
+    if options.get("preset_id"):
+        identity = text.split("- IDENTITY:", 1)[-1]
+        return ("Create a new photorealistic portrait of the person in the supplied identity photos. "
+                "All attached images are identity references; there is no style image. "
+                "Use this art direction: " + options["recipe"] + ". " + pose + wardrobe
+                + "\nIdentity requirements: " + identity + REALISM)
     if options.get("recipe"):
         text += (RECIPE_3D if options.get("recipe_kind") == "3d" else RECIPE_PHOTO).format(recipe=options["recipe"])
     if options.get("recipe_kind") != "3d":

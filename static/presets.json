@@ -1,0 +1,74 @@
+[
+  {
+    "id": "analog",
+    "fa": "آنالوگ ۳۵ میلی‌متری",
+    "en": "35 mm Analog",
+    "recipe": "Portra grain, dusty warm tones, casual window light"
+  },
+  {
+    "id": "cinema",
+    "fa": "سینمایی",
+    "en": "Cinematic",
+    "recipe": "directional burgundy light, cinematic crop, deep charcoal shadows"
+  },
+  {
+    "id": "editorial",
+    "fa": "ادیتوریال",
+    "en": "Editorial",
+    "recipe": "clean magazine framing, soft studio strobe, neutral styling"
+  },
+  {
+    "id": "classic",
+    "fa": "پرتره کلاسیک",
+    "en": "Classic Portrait",
+    "recipe": "soft Rembrandt window light, matte charcoal backdrop, timeless portrait"
+  },
+  {
+    "id": "monochrome",
+    "fa": "سیاه‌وسفید",
+    "en": "Monochrome",
+    "recipe": "black and white film, tonal separation, high contrast portrait"
+  },
+  {
+    "id": "golden",
+    "fa": "ساعت طلایی",
+    "en": "Golden Hour",
+    "recipe": "warm late-afternoon light, outdoor bokeh, airy composition"
+  },
+  {
+    "id": "street",
+    "fa": "خیابانی",
+    "en": "Street Portrait",
+    "recipe": "urban background, candid framing, desaturated colours, 35 mm lens"
+  },
+  {
+    "id": "window",
+    "fa": "کنار پنجره",
+    "en": "Window Light",
+    "recipe": "diffused window light, calm gaze, palest linen backdrop"
+  },
+  {
+    "id": "flash",
+    "fa": "فلاش مستقیم",
+    "en": "Direct Flash",
+    "recipe": "direct point-and-shoot flash, high contrast, imperfect framing"
+  },
+  {
+    "id": "studio",
+    "fa": "آتلیه گرم",
+    "en": "Warm Studio",
+    "recipe": "warm seamless studio backdrop and soft directional key light"
+  },
+  {
+    "id": "noir",
+    "fa": "نوآر",
+    "en": "Noir",
+    "recipe": "deep blue and charcoal, subtle rim lighting, tightly framed portrait"
+  },
+  {
+    "id": "soft",
+    "fa": "مینیمال",
+    "en": "Soft Minimal",
+    "recipe": "gentle low contrast, off-white background, clean simple crop"
+  }
+]

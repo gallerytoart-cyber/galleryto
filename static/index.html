@@ -29,7 +29,7 @@
   <section id="home" class="home" hidden aria-labelledby="feed-title">
     
     
-    <h2 class="feed-title" id="feed-title"><span class="" data-i18n="explore"></span><small class="" data-i18n="feed_hint"></small></h2>
+
     
     
     
@@ -44,10 +44,10 @@
         <span data-i18n="restore">ترمیم عکس قدیمی</span>
       </a>
     </nav>
-  <section id="hero"><h1 data-i18n="tagline"></h1><p class="lead" data-i18n="pitch"></p><div class="choices"><a class="choice" href="#style"><span class="choice-art" aria-hidden="true" data-i18n="text">✧</span><span class="choice-copy"><strong data-i18n="style"></strong><small data-i18n="style_hint"></small></span></a><a class="choice" href="#restore"><span class="choice-art" aria-hidden="true" data-i18n="text_2">↺</span><span class="choice-copy"><strong data-i18n="restore"></strong><small data-i18n="restore_hint"></small></span></a></div><a id="first-styles" class="explore-admin" href="/admin" data-i18n="first_styles" hidden></a></section><div id="explore-chips" class="xchips" role="group" data-i18n-label="tags"></div><div id="explore-grid" class="explore-grid"></div></section>
+  <section id="hero"><h1 data-i18n="tagline"></h1><p class="lead" data-i18n="pitch"></p><div class="choices"><a class="choice" href="#style"><span class="choice-art" aria-hidden="true" data-i18n="text">✧</span><span class="choice-copy"><strong data-i18n="style"></strong><small data-i18n="style_hint"></small></span></a><a class="choice" href="#restore"><span class="choice-art" aria-hidden="true" data-i18n="text_2">↺</span><span class="choice-copy"><strong data-i18n="restore"></strong><small data-i18n="restore_hint"></small></span></a></div><a id="first-styles" class="explore-admin" href="/admin" data-i18n="first_styles" hidden></a></section>    <h2 class="feed-title" id="feed-title"><span class="" data-i18n="explore"></span><small class="" data-i18n="feed_hint"></small></h2><div id="explore-chips" class="xchips" role="group" data-i18n-label="tags"></div><div id="explore-grid" class="explore-grid"></div></section>
 
   <dialog id="explore-item" class="sheet" aria-label="" data-i18n-label="explore_photo">
-    <figure class="ei-figure"><img id="ei-img" alt="" data-i18n-alt="explore_photo"></figure>
+    <h2 id="ei-title"></h2><p id="ei-disclosure" class="fine" hidden></p><figure class="ei-figure"><img id="ei-img" alt="" data-i18n-alt="explore_photo"></figure>
     
     <div class="ei-bar">
       <button id="ei-like" class="like" type="button" aria-pressed="false"></button>
@@ -66,7 +66,7 @@
     <section class="step" data-flow="restore" aria-labelledby="r-title">
       <button class="back" type="button" data-home><svg class="icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span data-i18n="back_2">برگشت</span></button>
       <h2 id="r-title" data-i18n="bring_an_old_photo">عکس قدیمی رو زنده کن</h2>
-      <p class="hint"><span data-i18n="get_the_same_photo">همون عکس رو</span><strong class="must" data-i18n="clean_and_in_colour">تمیز و رنگی</strong><span data-i18n="with_the_faces_pose">تحویل می‌گیرید؛ چهره‌ها، ژست و قاب دست نمی‌خوره.</span></p>
+      <p class="hint"><span data-i18n="get_the_same_photo">همون عکس رو</span><strong class="must" data-i18n="clean_and_in_colour">تمیز و رنگی</strong><span data-i18n="with_the_faces_pose">تحویل می‌گیرید؛ با هدف حفظ چهره‌ها، ژست و قاب.</span></p>
       <label id="old-pick" class="drop" for="old-input">
         <img id="old-preview" alt="" hidden data-i18n-alt="selected_old_photo">
         <span id="old-empty" class="drop-empty">
@@ -219,7 +219,12 @@
       <p><strong id="match-title" data-i18n="it_looks_like_you">شبیه خودتونه</strong><span id="match-note" data-i18n="score_hint">با سنجش چهره، کنار عکس‌های واقعی خودتون اندازه گرفته شد.</span></p>
     </div>
 
+    <dialog id="compare-dialog" class="sheet">
+      <div class="comparison"><figure><img id="compare-source" alt=""><figcaption id="compare-source-label"></figcaption></figure><figure><img id="compare-result" alt=""><figcaption id="compare-result-label"></figcaption></figure></div>
+      <form method="dialog"><button class="ghost wide" type="submit" data-i18n="close">بستن</button></form>
+    </dialog>
     <div id="actions" class="actions" hidden>
+      <div class="result-tools"><button id="compare" class="ghost" type="button"></button><button id="zoom" class="ghost" type="button"></button><button id="revise" class="ghost" type="button" hidden></button><button id="variation" class="ghost" type="button" hidden></button></div>
       
       <div class="two">
         <a id="download" class="primary" download="galleryto.jpg" data-i18n="download"></a>

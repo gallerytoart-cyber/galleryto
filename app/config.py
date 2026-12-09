@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 DEFAULTS = dict(language="en", base_url="https://api.openai.com/v1", model="gpt-image-1",
                 quality="medium", size="1024x1536", access_mode="private", daily_cap=10,
-                retention_days=30, setup_done=False, admin_password="",
+                provider_daily_request_cap=60, retention_days=30, setup_done=False, admin_password="",
                 author_url="https://www.linkedin.com/in/sajadtabasi", repo_url="https://github.com/gallerytoart-cyber/galleryto")
 
 def validate_url(value):
@@ -31,6 +31,8 @@ class Config:
             if value is not None:
                 self.values[key] = int(value) if isinstance(default, int) else value
         validate_url(self.values["base_url"])
+        if not 1 <= int(self.values["provider_daily_request_cap"]) <= 100000:
+            raise ValueError("invalid_settings")
         self.engine = os.getenv("GALLERYTO_ENGINE", "openai")
         self.models = Path(os.getenv("GALLERYTO_MODELS", "models"))
         self.trusted_proxies = set(filter(None, os.getenv("GALLERYTO_TRUSTED_PROXIES", "").split(",")))
